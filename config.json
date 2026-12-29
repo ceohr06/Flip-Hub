@@ -94,15 +94,15 @@
     "days_ahead": 30,
     "max_alerts_per_run": 5,
     "searches": {
-      "LEGO": "LEGO (limited OR exclusive OR \"gift with purchase\" OR retiring)",
-      "Pokemon": "Pokemon TCG (pre-order OR release OR restock) UK",
-      "Topps": "Topps (release OR drop OR \"limited edition\") cards",
-      "Warhammer": "Warhammer (pre-order OR \"limited edition\")",
-      "Video games": "(PS5 OR Switch OR Xbox) (\"limited edition\" OR \"special edition\" OR \"collector's edition\") pre-order",
-      "Toys": "(toy OR collectible) (viral OR \"sold out\" OR restock OR craze) UK",
+      "LEGO": "LEGO (limited OR exclusive OR \"gift with purchase\" OR retiring) (\"release date\" OR releases OR launches OR drops)",
+      "Pokemon": "Pokemon TCG (pre-order OR release OR restock) (\"release date\" OR releases OR launches OR drops)",
+      "Topps": "Topps (release OR drop OR \"limited edition\") cards (\"release date\" OR releases OR launches OR drops)",
+      "Warhammer": "Warhammer (pre-order OR \"limited edition\") (\"release date\" OR releases OR launches OR drops)",
+      "Video games": "(PS5 OR Switch OR Xbox) (\"limited edition\" OR \"special edition\" OR \"collector's edition\") pre-order (\"release date\" OR releases OR launches OR drops)",
+      "Toys": "(toy OR collectible) (viral OR \"sold out\" OR restock OR craze) (\"release date\" OR releases OR launches OR drops)",
       "Clickeez": "Clickeez",
       "Slime Mart": "Zuru \"Slime Mart\"",
-      "Trending": "(\"sold out\" OR resellers OR \"limited drop\") UK launch"
+      "Trending": "(\"sold out\" OR resellers OR \"limited drop\") launch (\"release date\" OR releases OR launches OR drops)"
     },
     "always_match": [
       "Clickeez",
@@ -120,9 +120,6 @@
       "theft",
       "police",
       "court"
-    ],
-    "news_max_age_days": 2,
-    "max_news_per_run": 6,
-    "max_news_per_category": 2
+    ]
   }
 }
