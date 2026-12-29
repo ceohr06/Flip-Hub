@@ -7,6 +7,7 @@ from urllib.parse import quote_plus, urlencode
 from zoneinfo import ZoneInfo
 
 import bot
+from analyse import analyse, price_in
 
 MONTHS = ["january", "february", "march", "april", "may", "june", "july",
           "august", "september", "october", "november", "december"]
@@ -46,7 +47,7 @@ def parse_news(xml, today, cfg, match_all=False, need_date=True):
         d = find_date(text, published)
         if title and link and (d or not need_date) and (match_all or bot.has_word(text, cfg["hype_words"])):
             found.append({"name": title, "link": link, "date": d.isoformat() if d else None,
-                          "published": published.isoformat()})
+                          "published": published.isoformat(), "text": text[:600]})
     return found
 
 
@@ -83,6 +84,29 @@ def search_news(today, cfg):
     return dated, news
 
 
+def market(name):
+    """eBay asking prices for a headline; empty without eBay keys."""
+    if not os.environ.get("EBAY_CLIENT_ID"):
+        return []
+    cfg = json.loads((bot.HERE / "config.json").read_text())
+    lego = re.search(r"\b\d{5}\b", name) if "lego" in name.lower() else None
+    query = f"LEGO {lego[0]}" if lego else bot.search_terms(name)
+    try:
+        return bot.ebay_prices(bot.ebay_token(), query, cfg["junk_listing_words"])
+    except Exception as e:
+        print(f"eBay lookup failed for '{query}': {e}")
+        return []
+
+
+def details(item):
+    cfg = json.loads((bot.HERE / "config.json").read_text())
+    text = item.get("text") or item["name"]
+    amount, symbol = price_in(item.get("price") or text)
+    if amount is None and item.get("price"):
+        amount, symbol = price_in("£" + item["price"])
+    return analyse(text, cfg, amount, symbol, market(item["name"]), category=item.get("category", ""))
+
+
 def send(content, drop, lines):
     user = os.environ.get("DISCORD_USER_ID", "").strip()
     embed = {"title": drop["name"][:250], "description": "\n".join(lines)}
@@ -106,7 +130,7 @@ def ping_news(news, today, cfg):
         if any(similar(item["name"], s[0]) for s in seen):
             continue
         try:
-            send(f"News: {cat}", item, ["Spotted in the news. Open it to check dates, price and stock."])
+            send(f"News: {cat}", item, details(item) + ["\nOpen the story to check dates and stock."])
         except Exception as e:
             print(f"Ping failed: {e}")
             continue
@@ -131,9 +155,8 @@ def ping(drop, stage):
     query = bot.search_terms(drop["name"])
     listings = "https://www.ebay.co.uk/sch/i.html?" + urlencode({"_nkw": query})
     lines = [f"Date: **{d:%a %d %B %Y}** {drop.get('time', '')}"]
-    if drop.get("price"):
-        lines.append(f"Retail: **{drop['price']}**")
-    lines.append(f"[See what people are already asking on eBay]({listings})")
+    lines += details(drop)
+    lines.append(f"\n[See what people are already asking on eBay]({listings})")
     send(f"{when}: {drop['category']}" if drop.get("category") else when, drop, lines)
 
 

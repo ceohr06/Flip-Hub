@@ -100,7 +100,7 @@ def evaluate(buy, prices, cfg):
     return {"sell": sell, "profit": profit, "roi": roi, "count": len(prices)}
 
 
-def ping(deal, query, res):
+def ping(deal, query, res, details):
     sold = "https://www.ebay.co.uk/sch/i.html?" + urllib.parse.urlencode(
         {"_nkw": query, "LH_Sold": 1, "LH_Complete": 1})
     user = os.environ.get("DISCORD_USER_ID", "").strip()
@@ -109,10 +109,8 @@ def ping(deal, query, res):
         "allowed_mentions": {"parse": [], "users": [user] if user else []},
         "embeds": [{
             "title": deal["title"][:250], "url": deal["link"],
-            "description": (f"Buy: **£{deal['price']:.2f}** {deal['shop']}\n"
-                            f"Likely resale: **£{res['sell']:.2f}** ({res['count']} similar asking prices)\n"
-                            f"Est. profit: **£{res['profit']:.2f}** ({res['roi']:.0f}% return)\n"
-                            f"[Check SOLD prices before buying]({sold})")}]}
+            "description": "\n".join([f"Shop: {deal['shop'] or 'see deal'}", *details,
+                                      f"\n[Check SOLD prices before buying]({sold})"])}]}
     http(os.environ["DISCORD_WEBHOOK_URL"], {"Content-Type": "application/json"},
          json.dumps(payload).encode())
 
@@ -145,9 +143,11 @@ def main():
         price = deal["price"]
         if price and 0 < price <= cfg["max_buy_price"] and not has_word(deal["title"], cfg["skip_words"]):
             try:
-                res = evaluate(price, ebay_prices(token, query, cfg["junk_listing_words"]), cfg)
+                prices = ebay_prices(token, query, cfg["junk_listing_words"])
+                res = evaluate(price, prices, cfg)
                 if res:
-                    ping(deal, query, res)
+                    from analyse import analyse
+                    ping(deal, query, res, analyse(deal["title"], cfg, price, "£", prices, released=True))
                     sent += 1
                     time.sleep(1)
             except Exception as e:
