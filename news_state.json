@@ -1,4 +1,5 @@
-[
+{
+"news": [
 [
 "2027 LEGO 66839 Speed Champions F1 Collector's Pack revealed as Amazon.com exclusive",
 "2026-12-29"
@@ -22,5 +23,665 @@
 [
 "Introducing the Lunar New Year Special Edition Controller",
 "2026-12-29"
+],
+[
+"PS5 stock UK LIVE - Amazon to restock on Monday with bundles on sale for a week",
+"2026-12-30"
+],
+[
+"Limited-edition drop",
+"2026-12-30"
+],
+[
+"LEGO BrickLink Designer Program teases final Series 10 sets, pre-orders start soon",
+"2026-12-30"
 ]
+],
+"shops": {
+"https://www.thegamecollection.net/collections/newly-announced.oembed": {
+"marvels-wolverine-ps5": [
+true,
+47.95
+],
+"hollow-knight-silksong-ps5": [
+true,
+34.95
+],
+"hollow-knight-silksong-nintendo-switch-2-edition-switch-2": [
+true,
+39.95
+],
+"hollow-knight-silksong-xbox-series-x": [
+true,
+39.95
+],
+"tomb-raider-legacy-of-atlantis-day-one-edition-ps5": [
+true,
+44.95
+],
+"tomb-raider-legacy-of-atlantis-day-one-edition-xbox-series-x": [
+true,
+44.95
+],
+"tomb-raider-legacy-of-atlantis-day-one-edition-code-in-a-box-pc": [
+true,
+44.95
+],
+"tomb-raider-legacy-of-atlantis-deluxe-edition-ps5": [
+false,
+51.95
+],
+"tomb-raider-legacy-of-atlantis-deluxe-edition-xbox-series-x": [
+false,
+51.95
+],
+"tomb-raider-legacy-of-atlantis-deluxe-edition-code-in-a-box-pc": [
+true,
+51.95
+],
+"rayman-legends-retold-ps5": [
+true,
+31.95
+],
+"rayman-legends-retold-switch-2": [
+true,
+30.95
+],
+"elden-ring-tarnished-edition-switch-2": [
+true,
+44.95
+],
+"ace-combat-8-wings-of-theve-ps5": [
+true,
+44.95
+],
+"ace-combat-8-wings-of-theve-xbox-series-x": [
+true,
+44.95
+],
+"ace-combat-8-wings-of-theve-deluxe-edition-ps5": [
+true,
+52.95
+],
+"ace-combat-8-wings-of-theve-deluxe-edition-xbox-series-x": [
+true,
+52.95
+],
+"ace-combat-8-wings-of-theve-deluxe-edition-code-in-a-box-pc": [
+false,
+52.95
+],
+"onimusha-way-of-the-sword-ps5": [
+true,
+57.95
+],
+"onimusha-way-of-the-sword-premium-deluxe-ps5": [
+true,
+39.95
+],
+"onimusha-way-of-the-sword-xbox-series-x": [
+true,
+47.95
+],
+"onimusha-way-of-the-sword-premium-deluxe-xbox-series-x": [
+true,
+39.95
+],
+"ea-sports-madden-nfl-27-ps5": [
+true,
+40.95
+],
+"ea-sports-madden-nfl-27-switch-2": [
+true,
+28.95
+],
+"ea-sports-madden-nfl-27-xbox-series-x": [
+true,
+40.95
+],
+"hot-wheels-infinite-rush-ps5": [
+true,
+30.95
+],
+"hot-wheels-infinite-rush-switch-2": [
+true,
+34.95
+],
+"star-wars-zero-company-ps5": [
+true,
+37.95
+],
+"star-wars-zero-company-xbox-series-x": [
+false,
+37.95
+],
+"stranger-than-heaven-ps5": [
+true,
+57.95
+],
+"stranger-than-heaven-xbox-series-x": [
+true,
+57.95
+],
+"stranger-than-heaven-code-in-a-box-pc": [
+true,
+57.95
+],
+"stranger-than-heaven-collectors-edition-ps5": [
+false,
+129.95
+],
+"stranger-than-heaven-collectors-edition-xbox-series-x": [
+false,
+129.95
+],
+"stranger-than-heaven-collectors-edition-code-in-a-box-pc": [
+false,
+129.95
+],
+"persona-4-revival-ps5": [
+true,
+57.95
+],
+"persona-4-revival-xbox-series-x": [
+true,
+57.95
+],
+"persona-4-revival-collectors-edition-ps5": [
+false,
+249.95
+],
+"persona-4-revival-collectors-edition-xbox-series-x": [
+false,
+249.95
+],
+"persona-4-revival-code-in-a-box-pc": [
+true,
+57.95
+],
+"persona-4-revival-collectors-edition-code-in-a-box-pc": [
+false,
+249.95
+],
+"xenoblade-chronicles-definitive-edition-nintendo-switch-2-edition-switch-2": [
+false,
+59.95
+],
+"minecraft-dungeons-2-switch-2": [
+true,
+37.95
+],
+"xenoblade-chronicles-2-nintendo-switch-2-edition-switch-2": [
+true,
+52.95
+],
+"nintendo-switch-sports-resort-with-free-finger-skateboard-switch-2": [
+true,
+42.95
+],
+"xenoblade-chronicles-3-nintendo-switch-2-edition-switch-2": [
+true,
+54.95
+],
+"grand-theft-auto-vi-ps5": [
+true,
+62.95
+],
+"grand-theft-auto-vi-xbox-series-x": [
+true,
+64.95
 ]
+},
+"https://www.thegamecollection.net/collections/pre-orders.oembed": {
+"kukoos-lost-pets-xbox-series-x": [
+true,
+22.95
+],
+"itorah-switch": [
+true,
+22.95
+],
+"legend-of-keepers-switch": [
+true,
+25.95
+],
+"guild-of-darksteel-switch": [
+true,
+25.95
+],
+"dead-end-city-ps5": [
+true,
+25.95
+],
+"dead-end-city-switch": [
+true,
+25.95
+],
+"itorah-ps4": [
+false,
+22.95
+],
+"dungeon-drafters-ps5": [
+true,
+25.95
+],
+"dungeon-drafters-switch": [
+true,
+25.95
+],
+"stasis-bone-totem-ps5": [
+true,
+29.95
+],
+"stasis-bone-totem-switch": [
+true,
+29.95
+],
+"ruggnar-switch": [
+true,
+25.95
+],
+"bug-fables-the-everlasting-sapling-ps4": [
+true,
+32.95
+],
+"banners-of-ruin-switch": [
+true,
+32.95
+],
+"banners-of-ruin-wild-edition-switch": [
+false,
+59.95
+],
+"astral-ascent-stellar-edition-ps5": [
+true,
+25.95
+],
+"astral-ascent-stellar-edition-switch": [
+true,
+25.95
+],
+"astral-ascent-stellar-edition-collectors-edition-ps5": [
+true,
+42.95
+],
+"astral-ascent-stellar-edition-collectors-edition-switch": [
+true,
+42.95
+],
+"bug-fables-the-everlasting-sapling-switch": [
+true,
+32.95
+],
+"beyond-good-and-evil-2-xbox-one": [
+false,
+42.95
+],
+"aquanox-deep-descent-xbox-one": [
+true,
+22.95
+],
+"the-station-ps4-psvr": [
+true,
+17.95
+],
+"intellivision-amico": [
+true,
+239.95
+],
+"vampire-the-masquerade-coteries-of-new-york-shadows-of-new-york-pc": [
+false,
+22.95
+],
+"cities-skylines-ii-day-one-edition-xbox-series-x": [
+true,
+39.95
+],
+"theme-park-simulator-standard-edition-switch": [
+true,
+24.95
+],
+"zenith-collectors-edition-switch": [
+false,
+26.95
+],
+"vampire-the-masquerade-coteries-of-new-york-shadows-of-new-york-ps4": [
+false,
+19.95
+],
+"terminator-survivors-ps5": [
+true,
+44.95
+],
+"beyond-good-and-evil-2-ps4": [
+false,
+45.95
+],
+"buildings-have-feelings-too-ps4": [
+true,
+16.95
+],
+"buildings-have-feelings-too-switch": [
+true,
+23.95
+],
+"nightmare-boy-monganos-edition-ps4": [
+true,
+34.95
+],
+"theme-park-simulator-collectors-edition-switch": [
+true,
+17.95
+],
+"blood-bowl-3-brutal-edition-switch": [
+true,
+22.95
+],
+"my-memory-of-us-switch": [
+true,
+19.95
+],
+"vampire-the-masquerade-collectors-edition-ps4": [
+false,
+69.95
+],
+"vampire-the-masquerade-collectors-edition-switch": [
+false,
+69.95
+],
+"onirike-ps4": [
+true,
+16.95
+],
+"pecaminosa-ps4": [
+true,
+16.95
+],
+"pecaminosa-switch": [
+true,
+27.95
+],
+"yuppie-psycho-executive-edition-ps4": [
+false,
+30.95
+],
+"yuppie-psycho-executive-edition-switch": [
+true,
+34.95
+],
+"willy-morgan-and-the-curse-of-bone-town-switch": [
+true,
+20.95
+],
+"yuppie-psycho-collectors-edition-ps4": [
+true,
+59.95
+],
+"yuppie-psycho-collectors-edition-switch": [
+true,
+59.95
+],
+"kukoos-lost-pets-ps5": [
+true,
+22.95
+]
+},
+"https://huntsbookshop.com/collections/pokemon-tcg-pre-orders/preorder.oembed": {
+"pokemon-tcg-mega-evolution-ascended-heroes-premium-poster-collection": [
+false,
+49.99
+],
+"pokemon-tcg-mega-evolution-ascended-heroes-first-partners-deluxe-pin-collection": [
+false,
+24.99
+],
+"pokemon-tcg-first-partner-illustration-collection-series-1": [
+false,
+14.99
+]
+},
+"https://meeplescorner.co.uk/collections/trading-card-games.oembed": {
+"pokemon-tcg-mega-charizard-ultra-premium-collection": [
+false,
+149.95
+],
+"magic-the-gathering-teenage-mutant-ninja-turtles-play-booster-box": [
+true,
+139.95
+],
+"secrets-of-strixhaven-play-booster-box": [
+false,
+129.95
+],
+"secrets-of-strixhaven-collector-booster-box": [
+false,
+323.88
+],
+"pokemon-tcg-scarlet-violet-10-destined-rivals-booster-box-36-packs": [
+false,
+314.95
+],
+"mega-zygarde-ex-premium-collection": [
+false,
+49.95
+],
+"disney-lorcana-wilds-unknown-booster-box": [
+false,
+99.95
+],
+"mega-lucario-ex-league-battle-decks": [
+true,
+29.95
+],
+"magic-the-gathering-final-fantasy-starter-kit": [
+true,
+17.95
+],
+"prismatic-evolutions-elite-trainer-box": [
+false,
+124.95
+],
+"mtg-marvel-super-heroes-play-booster-box": [
+true,
+139.95
+],
+"mtg-marvel-super-heroes-collector-booster-12-packs": [
+false,
+339.95
+],
+"pokemon-tcg-mega-greninja-ex-premium-collection": [
+false,
+49.95
+],
+"pokemon-tcg-mega-evolution-pitch-black-booster-box": [
+false,
+179.95
+],
+"disney-lorcana-tcg-set-13-attack-of-the-vine-booster-box-24-packs": [
+false,
+149.95
+],
+"disney-lorcana-tcg-set-13-attack-of-the-vine-illumineers-trove": [
+false,
+59.95
+],
+"disney-lorcana-tcg-illumineers-quest-set-13": [
+true,
+54.95
+],
+"one-piece-card-game-english-version-3rd-anniversary-set": [
+false,
+749.95
+],
+"magic-the-gathering-the-hobbit-bundle": [
+true,
+47.95
+],
+"magic-the-gathering-the-hobbit-draft-night": [
+true,
+119.95
+],
+"pokemon-tcg-elite-trainer-box-30th-celebration": [
+false,
+89.95
+],
+"pokemon-tcg-poster-collection-30th-celebration": [
+false,
+29.95
+],
+"magic-the-gathering-reality-fracture-commander-deck": [
+false,
+35.95
+],
+"pokemon-tcg-30th-celebration-ultra-premium-collection-night": [
+false,
+324.95
+],
+"pokemon-tcg-mega-evolution-delta-reign-elite-trainer-box": [
+false,
+64.95
+],
+"cyberpunk-tcg-welcome-to-night-city-retail-embracing-power-starter-deck": [
+false,
+19.95
+],
+"one-piece-card-game-heroines-edition-vol-2-booster-display-eb05-24-packs": [
+false,
+119.76
+],
+"one-piece-tcg-op-18-the-dominance-of-god-booster-box-24-packs": [
+false,
+139.95
+],
+"pokemon-tcg-30th-celebration-ultra-premium-collection-day": [
+false,
+299.95
+]
+},
+"https://moxinthehole.co.uk/collections/pre-orders.oembed": {
+"sword-shield-5-battle-styles-elite-trainer-box-blue": [
+false,
+34.0
+],
+"sword-shield-5-battle-styles-elite-trainer-box-red": [
+false,
+34.0
+],
+"mystery-booster-convention-edition-2021-box-24-booster-packs-pre-order-20th-august": [
+false,
+220.0
+],
+"jumpstart-2022-booster-box": [
+false,
+105.0
+],
+"jumpstart-2022-booster": [
+false,
+12.5
+],
+"first-flight-starter-commander-deck-set": [
+false,
+26.99
+],
+"grave-danger-commander-deck": [
+false,
+26.99
+],
+"chaos-incarnate-commander-deck": [
+false,
+26.99
+],
+"draconic-destruction-commander-deck": [
+false,
+26.99
+],
+"token-triumph-commander-deck": [
+false,
+26.99
+],
+"challenger-deck-pioneer-dimir-control": [
+false,
+42.49
+],
+"challenger-deck-pioneer-dimir-control-1": [
+false,
+42.49
+],
+"challenger-deck-pioneer-izzet-phoenix": [
+false,
+42.49
+],
+"challenger-deck-pioneer-gruul-stompy": [
+false,
+42.49
+],
+"mystery-booster-convention-edition-2021-booster": [
+false,
+19.5
+]
+}
+},
+"deals": [
+"https://www.hotukdeals.com/deals/6x-250ml-carex-cherry-on-top-antibacterial-handwash-ss-ps513-ps459-max-5077226",
+"https://www.hotukdeals.com/deals/lor-espresso-colombia-coffee-beans-500g-5077440",
+"https://www.hotukdeals.com/vouchers/claim-your-20-off-use-code-at-checkout-5076562",
+"https://www.hotukdeals.com/deals/dead-mans-fingers-golden-spiced-flavoured-rum-70cl-save-ps350-at-checkout-5077466",
+"https://www.hotukdeals.com/deals/lifewit-2-pack-clear-clothes-storage-bag-40l-comforter-bag-with-zipper-5076539",
+"https://www.hotukdeals.com/deals/buzzballz-biggies-lime-rita-ready-to-drink-margarita-175l-5077218",
+"https://www.hotukdeals.com/deals/refurbished-lenovo-thinkpad-l14-g3-intel-core-i5-1245u-vpro-32gb-ram-256gb-ssd-14-windows-11-pro-laptop-5077538",
+"https://www.hotukdeals.com/deals/hy-pro-4ft-6in-air-hockey-games-table-with-code-free-cc-5077299",
+"https://www.hotukdeals.com/vouchers/sharkninja-sale-extra-25-off-with-code-5077556",
+"https://www.hotukdeals.com/deals/longines-hydroconquest-39mm-black-dial-stainless-steel-watch-5077393",
+"https://www.hotukdeals.com/deals/ninja-thirsti-530-ml-travel-bottle-selected-colors-with-code-5077527",
+"https://www.hotukdeals.com/deals/ps299-for-a-big-mac-medium-fries-via-mcdonalds-app-selected-accounts-5076776",
+"https://www.hotukdeals.com/deals/refurbished-msi-claw-a1m-016uk-intel-core-ultra-7-155h-16gb-memory-1tb-ssd-7-touchscreen-windows-11-home-handheld-gaming-console-5077550",
+"https://www.hotukdeals.com/deals/4-x-by-amazon-crunchy-100-peanut-butter-340g-ss-ps350-prime-members-5077521",
+"https://www.hotukdeals.com/deals/hisense-50a6stuk-50-inch-4k-ultra-hd-smart-tv-hdr-freely-dolby-vision-dolby-atmos-2-year-warranty-5077234",
+"https://www.hotukdeals.com/deals/essentials-disinfectant-cleaner-5ltr-free-cc-5075734",
+"https://www.hotukdeals.com/deals/mens-nike-p-6000-trainers-sizes-6-12-price-with-blcdfc-free-member-delivety-5077373",
+"https://www.hotukdeals.com/deals/second-christmas-reductions-on-confectionery-and-gifts-a-5077423",
+"https://www.hotukdeals.com/deals/tapo-c216-2k-pan-tilt-zoom-indoor-outdoor-security-camera-no-monthly-fee-twin-pack-triple-pack-ps6424-wcode-5030518",
+"https://www.hotukdeals.com/deals/microsoft-office-365-personal-1-year1-device-europe-uk-key-5077172",
+"https://www.hotukdeals.com/deals/stainless-steel-alpine-print-tumbler-free-cc-only-5076007",
+"https://www.hotukdeals.com/deals/screwfix-titan-t1-110bar-electric-pressure-washer-1400w-534ae-ps4787-with-code-20titan-free-click-collect-5077334",
+"https://www.hotukdeals.com/deals/high-capacity-one-4ah-battery-charger-kit-free-one-bare-tool-choose-from-31-free-4v-power-bank-5077340",
+"https://www.hotukdeals.com/deals/morrisons-the-best-roasting-potatoes-morrisons-walsall-dated-jan-3rd-5077407",
+"https://www.hotukdeals.com/deals/baileys-squirty-cream250g-5077420",
+"https://www.hotukdeals.com/deals/terrys-chocolate-orange-exploding-candywhite-5077497",
+"https://www.hotukdeals.com/vouchers/ps10-off-your-first-morrisons-now-order-when-you-spend-ps40-using-voucher-5067855",
+"https://www.hotukdeals.com/deals/lego-icons-tudor-corner-10350-wcode-free-cc-5077430",
+"https://www.hotukdeals.com/deals/ninja-lb201ukbk-crushboss-intelligent-21l-blender-using-25-off-code-5077482",
+"https://www.hotukdeals.com/deals/regatta-mens-mindano-vii-short-sleeve-check-shirt-sm-3-colours-5076111",
+"https://www.hotukdeals.com/deals/vasagle-6-tier-bookshelf-30-x-40-x-1875-cm-various-colours-w-code-5077603",
+"https://www.hotukdeals.com/deals/official-samsung-galaxy-s26-rugged-magnet-case-black-5077602",
+"https://www.hotukdeals.com/deals/tripp-retro-moss-medium-expandable-suitcase-5077601",
+"https://www.hotukdeals.com/deals/bring-her-back-to-be-announced-5077600",
+"https://www.hotukdeals.com/deals/aberfeldy-12-year-old-ps2675-ss-5077599",
+"https://www.hotukdeals.com/deals/ninja-everclad-stainless-steel-2-piece-frying-pan-set-2428cm-5077598",
+"https://www.hotukdeals.com/deals/tesco-maple-bourbon-gammon-joint-26kg-clubcard-price-5077597",
+"https://www.hotukdeals.com/deals/quality-street-700g-chocolate-tin-in-store-nationwide-5077596",
+"https://www.hotukdeals.com/deals/the-north-face-mens-trishull-zip-cargo-track-pants-joggers-trousers-5-colours-sizes-s-to-xxl-wcode-5077594",
+"https://www.hotukdeals.com/deals/callaway-edge-10-piece-golf-set-5077593",
+"https://www.hotukdeals.com/deals/on-running-cloudmonster-void-trainers-2-colours-sizes-65-11-with-dfcblc-code-5077592",
+"https://www.hotukdeals.com/deals/lindt-assorted-maxi-600g-saunsburys-whitby-5077591",
+"https://www.hotukdeals.com/deals/large-chocolate-pouch-terrys-sensations-orange-300g-celebrations-325g-galaxy-360g-nestle-selection-223g-ps135-stocking-box-174g-ps142-5077590",
+"https://www.hotukdeals.com/deals/dji-osmo-pocket-4-creator-combo-1-inch-cmos-4k240fps-3-axis-stabilisation-2x-lossless-zoom-using-code-5077589",
+"https://www.hotukdeals.com/deals/wrangler-mens-jeans-regular-straight-fit-authentics-dark-stonewash-5077588",
+"https://www.hotukdeals.com/deals/ariel-platinum-washing-pods-extra-stain-removal-floral-3-x-44-count-132-count-ss-ps2418-max-ss-ps2163-5077586",
+"https://www.hotukdeals.com/deals/sharkninja-slushi-twist-blue-ps21749-5077583",
+"https://www.hotukdeals.com/deals/10l-haming-fridge-5077582",
+"https://www.hotukdeals.com/deals/asda-assorted-wrapping-papers-20p-in-store-swansea-5077581",
+"https://www.hotukdeals.com/deals/asda-12-christmas-crackers-20p-in-store-swansea-5077580",
+"https://www.hotukdeals.com/deals/asda-mince-pies-25p-chocolate-coins-12p-in-store-swansea-5077579",
+"https://www.hotukdeals.com/deals/denon-perl-true-wireless-earbuds-with-personalised-sound-white-5077578",
+"https://www.hotukdeals.com/deals/costa-smooth-medium-roast-xxl-aluminium-coffee-pods-pack-of-5-total-50-coffee-capsules-5077577",
+"https://www.hotukdeals.com/deals/shark-breatheclear-with-neverchange6-air-purifier-dove-5077576",
+"https://www.hotukdeals.com/deals/ninja-air-fryer-pro-47l-af140uk-with-code-5077575",
+"https://www.hotukdeals.com/deals/epson-ecotank-664-ink-bottles-70ml-cyan-or-magenta-approx-6500-pages-each-free-cc-5077574",
+"https://www.hotukdeals.com/deals/dji-power-1000-mini-portable-power-station-1008wh-1000w-max-output-possible-ps8-off-with-pp-wcode-at-uk-drone-gear-store-5077572",
+"https://www.hotukdeals.com/deals/asda-thin-cut-21-day-matured-beef-steaks-600g-at-ps5-5077571",
+"https://www.hotukdeals.com/deals/barcelona-2-nights-4-h10-marina-barcelona-w-daily-breakfast-spa-access-2-people-jan-feb-2027-select-dates-hotel-only-5077570",
+"https://www.hotukdeals.com/deals/gardena-secateurs-premiumcut-fresh-wood-5077569"
+],
+"summary": "2026-12-30"
+}

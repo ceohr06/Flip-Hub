@@ -57,5 +57,95 @@
   "pinged": [
    "heads-up"
   ]
+ },
+ "mine:cal:2026-12-30:2026 Topps Star Wars Masterwork": {
+  "drop": {
+   "category": "Topps",
+   "date": "2026-12-30",
+   "days_ahead": 7,
+   "link": "https://uk.topps.com/pages/topps-masterwork-star-wars",
+   "name": "2026 Topps Star Wars Masterwork",
+   "note": "EQL launch (usually a draw)",
+   "retailer": "Topps UK",
+   "time": "4pm"
+  },
+  "pinged": [
+   "today"
+  ]
+ },
+ "mine:cal:2026-12-30:Topps Aston Martin 2026 Season Review": {
+  "drop": {
+   "category": "Topps",
+   "date": "2026-12-30",
+   "days_ahead": 7,
+   "link": "https://uk.topps.com/pages/topps-aston-martin-2026-season-review",
+   "name": "Topps Aston Martin 2026 Season Review",
+   "note": "",
+   "retailer": "Topps UK",
+   "time": "2pm"
+  },
+  "pinged": [
+   "today"
+  ]
+ },
+ "mine:cal:2027-01-04:2026 Bowman's Best Baseball": {
+  "drop": {
+   "category": "Topps",
+   "date": "2027-01-04",
+   "days_ahead": 7,
+   "link": "https://uk.topps.com/pages/bowmans-best-baseball",
+   "name": "2026 Bowman's Best Baseball",
+   "note": "Pre-order",
+   "retailer": "Topps UK",
+   "time": "3pm"
+  },
+  "pinged": [
+   "heads-up"
+  ]
+ },
+ "mine:cal:2027-01-06:2026 Topps Chrome Baseball Update Series Sapphire Edition": {
+  "drop": {
+   "category": "Topps",
+   "date": "2027-01-06",
+   "days_ahead": 7,
+   "link": "https://uk.topps.com/release-calendar",
+   "name": "2026 Topps Chrome Baseball Update Series Sapphire Edition",
+   "note": "EQL launch (usually a draw)",
+   "retailer": "Topps UK",
+   "time": ""
+  },
+  "pinged": [
+   "heads-up"
+  ]
+ },
+ "mine:cal:2027-01-06:2026 Topps Museum Collection World Baseball Classic": {
+  "drop": {
+   "category": "Topps",
+   "date": "2027-01-06",
+   "days_ahead": 7,
+   "link": "https://uk.topps.com/pages/topps-museum-collection-world-baseball-classic",
+   "name": "2026 Topps Museum Collection World Baseball Classic",
+   "note": "EQL launch (usually a draw)",
+   "retailer": "Topps UK",
+   "time": ""
+  },
+  "pinged": [
+   "heads-up"
+  ]
+ },
+ "mine:cal:2027-01-06:2026 Topps Stadium Club Football": {
+  "drop": {
+   "category": "Topps",
+   "date": "2027-01-06",
+   "days_ahead": 7,
+   "link": "https://uk.topps.com/pages/topps-stadium-club-football",
+   "name": "2026 Topps Stadium Club Football",
+   "note": "",
+   "retailer": "Topps UK",
+   "time": "4pm"
+  },
+  "pinged": [
+   "heads-up"
+  ]
  }
 }
