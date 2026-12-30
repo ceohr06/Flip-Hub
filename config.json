@@ -209,7 +209,7 @@
   "max_per_shop": 4,
   "max_shop_pings": 10,
   "max_deal_pings": 8,
-  "max_alert_pings": 4,
+  "max_alert_pings": 6,
   "deal_words": [
     "lego",
     "pokemon",
@@ -251,7 +251,11 @@
     "LEGO": "LEGO (exclusive OR \"limited edition\") (pre-order OR \"sold out\") UK",
     "Retailers": "(Argos OR Smyths OR Currys OR \"John Lewis\" OR Very OR Miniso) (exclusive OR restock OR pre-order)",
     "Disney and Microsoft": "(\"Disney Store\" OR \"Microsoft Store\" OR Xbox) \"limited edition\" (pre-order OR drop) UK",
-    "Topps and Fanatics": "(Topps OR \"Fanatics Collectibles\") (raffle OR drop OR exclusive) London"
+    "Topps and Fanatics": "(Topps OR \"Fanatics Collectibles\") (raffle OR drop OR exclusive) London",
+    "Smyths": "Smyths (exclusive OR restock OR pre-order OR \"in stock\")",
+    "LEGO Store": "LEGO (\"gift with purchase\" OR retiring OR \"Insiders\") UK",
+    "Pokemon Center": "\"Pokemon Center\" UK (exclusive OR restock OR \"sold out\")",
+    "Topps": "Topps UK (release OR exclusive OR \"sold out\" OR raffle)"
   },
   "calendar_days_ahead": 7,
   "what_if_markup_percent": 30,
@@ -269,5 +273,35 @@
     "used",
     "refurbished",
     "pre-owned"
+  ],
+  "summary_hour": 8,
+  "summary_days": 7,
+  "watch_retailers": [
+    "lego",
+    "pokemon center",
+    "pok\u00e9mon center",
+    "topps",
+    "smyths",
+    "argos",
+    "currys",
+    "john lewis",
+    "very",
+    "miniso",
+    "disney",
+    "microsoft"
+  ],
+  "retailer_words": [
+    "exclusive",
+    "limited",
+    "collector",
+    "collectors",
+    "collector's",
+    "bundle",
+    "console",
+    "special edition",
+    "anniversary",
+    "trading card",
+    "booster",
+    "clearance"
   ]
 }

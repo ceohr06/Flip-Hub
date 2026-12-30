@@ -150,7 +150,9 @@ def run_deals(cfg, state):
             price, was = d["price"], was_price(d["text"])
             profit = rough_profit(price, was)[0] if price and was and was > price else 0
             discounted = profit >= cfg["min_profit"] and profit / price >= cfg["min_roi_percent"] / 100
-            wanted = bot.has_word(d["title"], cfg["deal_words"])
+            wanted = bot.has_word(d["title"], cfg["deal_words"]) or (
+                bot.has_word(d["shop"], cfg["watch_retailers"])
+                and bot.has_word(d["title"], cfg["retailer_words"]))
             if (discounted or wanted) and not bot.has_word(d["title"], cfg["deal_skip_words"]):
                 try:
                     card("Discount flip" if discounted else "Deal or pre-order spotted", d["title"], d["link"],
@@ -204,6 +206,50 @@ def run_alerts(cfg, state, today):
             break                 # one per category per run
 
 
+def upcoming(today, days):
+    """Everything known to be dropping soon, from all the lists."""
+    items = []
+    for name in ("mydrops.json", "calendar.json"):
+        path = bot.HERE / name
+        items += json.loads(path.read_text()) if path.exists() else []
+    path = bot.HERE / "drops_state.json"
+    if path.exists():
+        items += [r["drop"] for r in json.loads(path.read_text()).values()]
+    found = {}
+    for d in items:
+        try:
+            left = (today.fromisoformat(d["date"]) - today).days
+        except (KeyError, ValueError):
+            continue
+        if 0 <= left <= days:
+            found[(d["date"], d["name"].lower())] = d
+    return [found[k] for k in sorted(found)]
+
+
+def summary(cfg, state, today, hour):
+    """One message a day, on the first run after the chosen hour."""
+    if hour < cfg["summary_hour"] or state.get("summary") == today.isoformat():
+        return
+    text, shown, items = "", 0, upcoming(today, cfg["summary_days"])
+    for d in items:
+        day = today.fromisoformat(d["date"])
+        name = d["name"][:90].replace("[", "(").replace("]", ")")
+        if d.get("link", "").startswith("http"):
+            name = f"[{name}]({d['link']})"
+        line = f"**{day:%a %d %b}** {d.get('time', '')} {name}\n"
+        if len(text) + len(line) > 3800:
+            break
+        text, shown = text + line, shown + 1
+    if shown < len(items):
+        text += f"…and {len(items) - shown} more"
+    payload = {"content": "☀️ Daily summary", "allowed_mentions": {"parse": []},
+               "embeds": [{"title": f"Dropping in the next {cfg['summary_days']} days", "color": 0x1DA1F2,
+                           "description": text or "Nothing on the lists yet."}]}
+    bot.http(os.environ["DISCORD_WEBHOOK_URL"], {"Content-Type": "application/json"},
+             json.dumps(payload).encode())
+    state["summary"] = today.isoformat()
+
+
 def run(today):
     cfg = config()
     path = bot.HERE / "news_state.json"      # the workflow already saves this file
@@ -214,5 +260,6 @@ def run(today):
         run_shops(cfg, state)
         run_deals(cfg, state)
         run_alerts(cfg, state, today)
+        summary(cfg, state, today, datetime.now(ZoneInfo("Europe/London")).hour)
     finally:
         path.write_text(json.dumps(state, indent=0))
