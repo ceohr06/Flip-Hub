@@ -1,6 +1,7 @@
 {
   "feeds": [
-    "https://www.hotukdeals.com/rss/hot"
+    "https://www.hotukdeals.com/rss/hot",
+    "https://www.hotukdeals.com/rss/new"
   ],
   "max_buy_price": 1000,
   "min_profit": 15,
@@ -121,5 +122,152 @@
       "police",
       "court"
     ]
-  }
+  },
+  "shops": [
+    {
+      "name": "The Game Collection",
+      "url": "https://www.thegamecollection.net/collections/newly-announced.oembed",
+      "keywords": [
+        "collector",
+        "collector's",
+        "collectors",
+        "limited",
+        "special edition",
+        "deluxe",
+        "steelbook",
+        "bundle",
+        "anniversary",
+        "day one",
+        "console",
+        "controller"
+      ],
+      "category": "Video games"
+    },
+    {
+      "name": "The Game Collection pre-orders",
+      "url": "https://www.thegamecollection.net/collections/pre-orders.oembed",
+      "keywords": [
+        "collector",
+        "collector's",
+        "collectors",
+        "limited",
+        "special edition",
+        "deluxe",
+        "steelbook",
+        "bundle",
+        "anniversary",
+        "day one",
+        "console",
+        "controller"
+      ],
+      "category": "Video games",
+      "pages": 4
+    },
+    {
+      "name": "Hunts Bookshop",
+      "url": "https://huntsbookshop.com/collections/pokemon-tcg-pre-orders/preorder.oembed",
+      "category": "Pokemon"
+    },
+    {
+      "name": "Meeples Corner",
+      "url": "https://meeplescorner.co.uk/collections/trading-card-games.oembed",
+      "keywords": [
+        "pokemon",
+        "pok\u00e9mon",
+        "booster box",
+        "elite trainer",
+        "collection",
+        "one piece",
+        "lorcana"
+      ],
+      "category": "Pokemon"
+    },
+    {
+      "name": "Mox in the Hole",
+      "url": "https://moxinthehole.co.uk/collections/pre-orders.oembed",
+      "keywords": [
+        "pokemon",
+        "pok\u00e9mon",
+        "booster box",
+        "elite trainer",
+        "collector",
+        "warhammer",
+        "one piece",
+        "lorcana"
+      ]
+    }
+  ],
+  "shop_skip_words": [
+    "sleeves",
+    "deck box",
+    "binder",
+    "playmat",
+    "dice",
+    "single card",
+    "theme deck"
+  ],
+  "max_per_shop": 4,
+  "max_shop_pings": 10,
+  "max_deal_pings": 8,
+  "max_alert_pings": 4,
+  "deal_words": [
+    "lego",
+    "pokemon",
+    "pok\u00e9mon",
+    "topps",
+    "warhammer",
+    "collector's edition",
+    "collectors edition",
+    "limited edition",
+    "special edition",
+    "steelbook",
+    "pre-order",
+    "preorder",
+    "clickeez",
+    "slime mart",
+    "labubu",
+    "funko",
+    "disney store",
+    "lorcana"
+  ],
+  "alert_words": [
+    "pre-order",
+    "pre-orders",
+    "preorder",
+    "preorders",
+    "restock",
+    "restocked",
+    "back in stock",
+    "raffle",
+    "ballot",
+    "exclusive",
+    "limited edition",
+    "sold out",
+    "drop"
+  ],
+  "alerts": {
+    "Video games": "(\"collector's edition\" OR \"special edition\" OR bundle) pre-order UK (PS5 OR Switch OR Xbox)",
+    "Pokemon": "\"Pokemon Center\" OR \"Pokemon TCG\" (pre-order OR restock) UK",
+    "LEGO": "LEGO (exclusive OR \"limited edition\") (pre-order OR \"sold out\") UK",
+    "Retailers": "(Argos OR Smyths OR Currys OR \"John Lewis\" OR Very OR Miniso) (exclusive OR restock OR pre-order)",
+    "Disney and Microsoft": "(\"Disney Store\" OR \"Microsoft Store\" OR Xbox) \"limited edition\" (pre-order OR drop) UK",
+    "Topps and Fanatics": "(Topps OR \"Fanatics Collectibles\") (raffle OR drop OR exclusive) London"
+  },
+  "calendar_days_ahead": 7,
+  "what_if_markup_percent": 30,
+  "deal_skip_words": [
+    "broadband",
+    "sim only",
+    "contract",
+    "per month",
+    "subscription",
+    "insurance",
+    "holiday",
+    "grocery",
+    "voucher",
+    "cashback",
+    "used",
+    "refurbished",
+    "pre-owned"
+  ]
 }

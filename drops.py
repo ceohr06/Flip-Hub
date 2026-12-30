@@ -7,7 +7,8 @@ from urllib.parse import quote_plus, urlencode
 from zoneinfo import ZoneInfo
 
 import bot
-from analyse import analyse, price_in
+import shops
+from analyse import price_in
 
 MONTHS = ["january", "february", "march", "april", "may", "june", "july",
           "august", "september", "october", "november", "december"]
@@ -74,26 +75,6 @@ def search_news(today, cfg):
     return dated
 
 
-def details(item):
-    cfg = json.loads((bot.HERE / "config.json").read_text())
-    text = item.get("text") or item["name"]
-    amount, symbol = price_in(item.get("price") or text)
-    if amount is None and item.get("price"):
-        amount, symbol = price_in("£" + item["price"])
-    return analyse(text, cfg, amount, symbol, category=item.get("category", ""), brief=True)
-
-
-def send(content, drop, lines):
-    user = os.environ.get("DISCORD_USER_ID", "").strip()
-    embed = {"title": drop["name"][:250], "description": "\n".join(lines)}
-    if drop.get("link", "").startswith("http"):
-        embed["url"] = drop["link"]
-    payload = {"content": (f"<@{user}> " if user else "") + content, "embeds": [embed],
-               "allowed_mentions": {"parse": [], "users": [user] if user else []}}
-    bot.http(os.environ["DISCORD_WEBHOOK_URL"], {"Content-Type": "application/json"},
-             json.dumps(payload).encode())
-
-
 def due(drop, pinged, today, days_ahead):
     """Which ping, if any, this drop needs now."""
     left = (date.fromisoformat(drop["date"]) - today).days
@@ -106,17 +87,18 @@ def due(drop, pinged, today, days_ahead):
 def ping(drop, stage):
     d = date.fromisoformat(drop["date"])
     when = {"today": "Dropping TODAY", "tomorrow": "Dropping TOMORROW", "heads-up": "Coming up"}[stage]
-    query = bot.search_terms(drop["name"])
-    listings = "https://www.ebay.co.uk/sch/i.html?" + urlencode({"_nkw": query})
-    lines = [f"Date: **{d:%a %d %B %Y}** {drop.get('time', '')}"]
-    lines += details(drop)
-    lines.append(f"\n[See what people are already asking on eBay]({listings})")
-    send(f"{when}: {drop['category']}" if drop.get("category") else when, drop, lines)
+    amount, symbol = price_in(drop.get("price") or drop.get("text") or drop["name"])
+    shops.card(f"{when}: {drop['category']}" if drop.get("category") else when,
+               drop["name"], drop.get("link", ""), drop.get("text") or drop["name"],
+               [("📅 Date", f"{d:%a %d %B %Y} {drop.get('time', '')}"),
+                ("🏬 Retailer", drop.get("retailer")), ("📋 Note", drop.get("note"))],
+               price=amount, symbol=symbol, category=drop.get("category", ""))
 
 
 def main(today=None):
     today = today or datetime.now(ZoneInfo("Europe/London")).date()
-    cfg = json.loads((bot.HERE / "config.json").read_text())["drops"]
+    full = json.loads((bot.HERE / "config.json").read_text())
+    cfg = {**full["drops"], "calendar_days_ahead": full["calendar_days_ahead"]}
     state_file = bot.HERE / "drops_state.json"
     state = json.loads(state_file.read_text()) if state_file.exists() else {}
 
@@ -138,10 +120,14 @@ def main(today=None):
         except (KeyError, ValueError):
             print(f"Ignored bad entry in mydrops.json: {d}")
 
+    calendar = bot.HERE / "calendar.json"
+    for d in json.loads(calendar.read_text()) if calendar.exists() else []:
+        mine[f"mine:cal:{d['date']}:{d['name']}"] = {**d, "days_ahead": cfg["calendar_days_ahead"]}
+
     sent = 0
     for key, drop in [*mine.items(), *drops.items()]:
         record = state.get(key, {"pinged": []})
-        stage = due(drop, record["pinged"], today, cfg["days_ahead"])
+        stage = due(drop, record["pinged"], today, drop.get("days_ahead", cfg["days_ahead"]))
         if not stage or (key not in mine and sent >= cfg["max_alerts_per_run"]):
             continue
         try:
@@ -166,6 +152,7 @@ def main(today=None):
 
     state = {k: v for k, v in state.items() if v["drop"]["date"] >= today.isoformat()}
     state_file.write_text(json.dumps(state, indent=1, sort_keys=True))
+    shops.run(today)
 
 
 if __name__ == "__main__":

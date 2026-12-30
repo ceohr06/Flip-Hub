@@ -37,7 +37,8 @@ def parse_feed(xml):
             price = money(title)
         if title and link:
             deals.append({"id": item.findtext("guid") or link, "title": title,
-                          "link": link, "price": price, "shop": shop})
+                          "link": link, "price": price, "shop": shop,
+                          "text": f"{title} {item.findtext('description') or ''}"})
     return deals
 
 
