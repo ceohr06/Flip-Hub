@@ -48,6 +48,8 @@ BACKGROUND = {  # category -> (why people resell it, main thing to watch)
     "Warhammer": ("Limited Warhammer boxes can be wanted by hobbyists who miss the first sale.", "Contents are sometimes sold separately later, which can cut demand for the box."),
     "Video games": ("Special edition consoles and games can be sought after when pre-orders close early.", "Extra pre-order waves can remove the premium."),
     "Trainers": ("Some trainer releases, especially collaborations, resell above retail.", "Many pairs sit at or below retail, and size makes a big difference."),
+    "Vinyl": ("Numbered, signed and Record Store Day pressings can be sought after once they sell out.", "Most records resell for little, and represses can cut the price."),
+    "Trading cards": ("Popular sealed card products can be hard to find at release.", "Reprints can bring prices back down."),
     "Toys": ("A toy that's in demand can sell above retail while shops are out of stock.", "Restocks and fading crazes can leave you with stock."),
 }
 TRAINER_WORDS = ["trainer", "trainers", "sneaker", "sneakers", "nike", "adidas", "puma", "jordan", "new balance", "asics", "mizuno", "reebok"]

@@ -212,7 +212,7 @@
   "max_per_shop": 4,
   "max_shop_pings": 10,
   "max_deal_pings": 8,
-  "max_alert_pings": 6,
+  "max_alert_pings": 8,
   "deal_words": [
     "lego",
     "pokemon",
@@ -231,7 +231,14 @@
     "labubu",
     "funko",
     "disney store",
-    "lorcana"
+    "lorcana",
+    "vinyl box set",
+    "signed vinyl",
+    "jordan",
+    "one piece",
+    "lorcana",
+    "booster box",
+    "elite trainer box"
   ],
   "alert_words": [
     "pre-order",
@@ -258,7 +265,10 @@
     "Smyths": "Smyths (exclusive OR restock OR pre-order OR \"in stock\")",
     "LEGO Store": "LEGO (\"gift with purchase\" OR retiring OR \"Insiders\") UK",
     "Pokemon Center": "\"Pokemon Center\" UK (exclusive OR restock OR \"sold out\")",
-    "Topps": "Topps UK (release OR exclusive OR \"sold out\" OR raffle)"
+    "Topps": "Topps UK (release OR exclusive OR \"sold out\" OR raffle)",
+    "Vinyl": "vinyl (\"limited edition\" OR signed OR numbered) pre-order UK",
+    "Trainers": "(Jordan OR Nike OR adidas OR \"New Balance\") (raffle OR collab OR \"release date\") UK",
+    "Trading cards": "(\"One Piece card game\" OR Lorcana OR \"Magic: The Gathering\") (pre-order OR restock OR \"sold out\")"
   },
   "calendar_days_ahead": 7,
   "deal_skip_words": [
