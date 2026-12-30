@@ -204,7 +204,10 @@
     "playmat",
     "dice",
     "single card",
-    "theme deck"
+    "theme deck",
+    "code in a box",
+    "code-in-a-box",
+    "day one"
   ],
   "max_per_shop": 4,
   "max_shop_pings": 10,
@@ -258,7 +261,6 @@
     "Topps": "Topps UK (release OR exclusive OR \"sold out\" OR raffle)"
   },
   "calendar_days_ahead": 7,
-  "what_if_markup_percent": 30,
   "deal_skip_words": [
     "broadband",
     "sim only",
@@ -272,7 +274,9 @@
     "cashback",
     "used",
     "refurbished",
-    "pre-owned"
+    "pre-owned",
+    "code in a box",
+    "day one"
   ],
   "summary_hour": 8,
   "summary_days": 7,
@@ -303,5 +307,6 @@
     "trading card",
     "booster",
     "clearance"
-  ]
+  ],
+  "max_markup_needed_percent": 60
 }

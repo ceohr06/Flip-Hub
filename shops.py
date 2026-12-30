@@ -19,17 +19,28 @@ def was_price(text):
 
 
 def rough_profit(price, was=None):
-    """Returns (profit, explanation). A scenario from stated prices, not sales data."""
+    """Returns (profit, explanation), worked from stated prices, not sales data."""
     cfg = config()
     keep, post = 1 - cfg["seller_fee_percent"] / 100, cfg["outbound_postage"]
-    discounted = bool(was and was > price)
-    sell = was * 0.9 if discounted else price * (1 + cfg["what_if_markup_percent"] / 100)
-    profit = sell * keep - post - price
-    basis = (f"10% under the earlier price of £{was:,.2f}" if discounted
-             else f"{cfg['what_if_markup_percent']}% over this price")
-    return profit, (f"**£{profit:,.2f}** if it sells for £{sell:,.2f} ({basis})\n"
-                    f"Break-even: sell for £{(price + post) / keep:,.2f}\n"
-                    "_A what-if, not sales data. Check sold prices._")
+    even = (price + post) / keep
+    if was and was > price:
+        sell = was * 0.9
+        profit = sell * keep - post - price
+        return profit, (f"**£{profit:,.2f}** if it sells for £{sell:,.2f} (10% under the earlier price)\n"
+                        f"Break-even: sell for £{even:,.2f}\n_Not sales data. Check sold prices._")
+    target = (price + post + cfg["min_profit"]) / keep
+    return None, (f"To make £{cfg['min_profit']} you'd need to sell for **£{target:,.2f}** "
+                  f"({target / price * 100 - 100:.0f}% over this price)\n"
+                  f"Break-even: sell for £{even:,.2f}\n_Check sold prices to see if that's realistic._")
+
+
+def worth_it(price):
+    """False if making the minimum profit would need too big a markup."""
+    cfg = config()
+    if not price:
+        return False
+    target = (price + cfg["outbound_postage"] + cfg["min_profit"]) / (1 - cfg["seller_fee_percent"] / 100)
+    return target <= price * (1 + cfg["max_markup_needed_percent"] / 100)
 
 
 def card(heading, title, link, text, info=(), price=None, symbol="£", image="", category="", released=False, was=None):
@@ -113,7 +124,7 @@ def run_shops(cfg, state):
             cheaper = bool(p["stock"] and old_price and p["price"] <= old_price * 0.85
                            and rough_profit(p["price"], old_price)[0] >= cfg["min_profit"])
             wanted = not source.get("keywords") or bot.has_word(p["title"], source["keywords"])
-            news = wanted and p["stock"] and (before is not True or cheaper) and not bot.has_word(p["title"], cfg["shop_skip_words"])
+            news = wanted and p["stock"] and (cheaper or worth_it(p["price"])) and (before is not True or cheaper) and not bot.has_word(p["title"], cfg["shop_skip_words"])
             limit = 3 if first_time else cfg["max_per_shop"]
             if news and here < limit and sent < cfg["max_shop_pings"]:
                 heading = "Price drop" if cheaper else "Restock" if before is False else "New listing"
@@ -153,7 +164,7 @@ def run_deals(cfg, state):
             wanted = bot.has_word(d["title"], cfg["deal_words"]) or (
                 bot.has_word(d["shop"], cfg["watch_retailers"])
                 and bot.has_word(d["title"], cfg["retailer_words"]))
-            if (discounted or wanted) and not bot.has_word(d["title"], cfg["deal_skip_words"]):
+            if (discounted or (wanted and worth_it(price))) and not bot.has_word(d["title"], cfg["deal_skip_words"]):
                 try:
                     card("Discount flip" if discounted else "Deal or pre-order spotted", d["title"], d["link"],
                          d["title"], [("🏬 Retailer", d["shop"])], price=price, released=True,
