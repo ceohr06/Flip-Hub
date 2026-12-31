@@ -1,4 +1,98 @@
 {
+ "mine:cal2:2027-01-04:2026 Bowman's Best Baseball": {
+  "drop": {
+   "basis": "Rough guess from last year's hobby box: about US$200 retail, and a StockX last sale of \u00a3528. This year's UK price isn't confirmed.",
+   "category": "Topps",
+   "date": "2027-01-04",
+   "days_ahead": 7,
+   "link": "https://uk.topps.com/pages/bowmans-best-baseball",
+   "name": "2026 Bowman's Best Baseball",
+   "note": "Pre-order",
+   "price": "\u00a3200",
+   "resale": "\u00a3400-520",
+   "retail_estimate": true,
+   "retailer": "Topps UK",
+   "time": "3pm"
+  },
+  "pinged": [
+   "heads-up"
+  ]
+ },
+ "mine:cal2:2027-01-06:2026 Topps Chrome Baseball Update Series Sapphire Edition": {
+  "drop": {
+   "category": "Topps",
+   "date": "2027-01-06",
+   "days_ahead": 7,
+   "link": "https://uk.topps.com/release-calendar",
+   "name": "2026 Topps Chrome Baseball Update Series Sapphire Edition",
+   "note": "EQL launch (usually a draw)",
+   "retailer": "Topps UK",
+   "time": ""
+  },
+  "pinged": [
+   "heads-up"
+  ]
+ },
+ "mine:cal2:2027-01-06:2026 Topps Museum Collection World Baseball Classic": {
+  "drop": {
+   "category": "Topps",
+   "date": "2027-01-06",
+   "days_ahead": 7,
+   "link": "https://uk.topps.com/pages/topps-museum-collection-world-baseball-classic",
+   "name": "2026 Topps Museum Collection World Baseball Classic",
+   "note": "EQL launch (usually a draw)",
+   "retailer": "Topps UK",
+   "time": ""
+  },
+  "pinged": [
+   "heads-up"
+  ]
+ },
+ "mine:cal2:2027-01-06:2026 Topps Stadium Club Football": {
+  "drop": {
+   "category": "Topps",
+   "date": "2027-01-06",
+   "days_ahead": 7,
+   "link": "https://uk.topps.com/pages/topps-stadium-club-football",
+   "name": "2026 Topps Stadium Club Football",
+   "note": "",
+   "retailer": "Topps UK",
+   "time": "4pm"
+  },
+  "pinged": [
+   "heads-up"
+  ]
+ },
+ "mine:cal2:2027-01-07:2027 Topps Collector Kit": {
+  "drop": {
+   "category": "Topps",
+   "date": "2027-01-07",
+   "days_ahead": 7,
+   "link": "https://uk.topps.com/pages/topps-collector-kit",
+   "name": "2027 Topps Collector Kit",
+   "note": "",
+   "retailer": "Topps UK",
+   "time": "4pm"
+  },
+  "pinged": [
+   "heads-up"
+  ]
+ },
+ "mine:cal2:2027-01-07:Topps Official Team Sets": {
+  "drop": {
+   "category": "Topps",
+   "date": "2027-01-07",
+   "days_ahead": 7,
+   "link": "https://uk.topps.com/pages/football-club-team-sets",
+   "name": "Topps Official Team Sets",
+   "note": "",
+   "retailer": "Topps UK",
+   "time": "1pm"
+  },
+  "pinged": [
+   "heads-up"
+  ]
+ },
  "mine:cal:2027-01-04:2026 Bowman's Best Baseball": {
   "drop": {
    "category": "Topps",
