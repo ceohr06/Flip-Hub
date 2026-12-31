@@ -319,5 +319,6 @@
     "booster",
     "clearance"
   ],
-  "max_markup_needed_percent": 60
+  "max_markup_needed_percent": 60,
+  "deal_feeds": []
 }

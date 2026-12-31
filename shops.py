@@ -5,7 +5,7 @@ from urllib.parse import urlencode, urlsplit
 from zoneinfo import ZoneInfo
 
 import bot
-from analyse import analyse, price_in
+from analyse import BACKGROUND, SIGNALS, category_of, price_in
 
 
 def config():
@@ -43,41 +43,112 @@ def worth_it(price):
     return target <= price * (1 + cfg["max_markup_needed_percent"] / 100)
 
 
-def card(heading, title, link, text, info=(), price=None, symbol="£", image="", category="", released=False, was=None):
-    """Send one card. Only fields that are actually known are shown."""
-    lines = analyse(text, config(), price, symbol, released=released, category=category, brief=True)
-    fields = []
-    if price:
-        fields.append(("💰 Price", f"{symbol}{price:,.2f}"))
-    fields += [(k, v) for k, v in info if v]
-    if price and symbol == "£":
-        if was and was > price:
-            fields.append(("🏷️ Discount", f"Was £{was:,.2f}, {100 - price / was * 100:.0f}% off"))
-        fields.append(("💵 Rough profit", rough_profit(price, was)[1]))
+TAGS = {"New listing": "🆕 JUST LISTED", "Restock": "🔁 RESTOCK", "Price drop": "⬇️ PRICE DROP",
+        "Discount flip": "⬇️ DISCOUNT", "Deal or pre-order spotted": "🔎 SPOTTED",
+        "Dropping TODAY": "🔥 DROPPING TODAY", "Dropping TOMORROW": "⏰ DROPPING TOMORROW",
+        "Coming up": "📢 DROP SOON"}
+
+
+def resale_range(price, was=None, resale=""):
+    """(low, high, confidence), or None when there is nothing to base a figure on."""
+    given = [float(n.replace(",", "")) for n in re.findall(r"\d[\d,]*(?:\.\d+)?", resale or "")]
+    if given:
+        return min(given), max(given), "From your list"
+    if was and price and was > price:
+        return was * 0.8, was * 0.9, "Low (from earlier price)"
+    return None
+
+
+def pounds(n):
+    text = f"{abs(n):,.0f}" if abs(n - round(n)) < 0.005 else f"{abs(n):,.2f}"
+    return f"{'-' if n < -0.5 else ''}£{text}"
+
+
+def risk_score(text, price, symbol, category, profit):
+    """1 (safer) to 10 (riskier). A rule of thumb, not a measurement."""
+    score = 6
+    score -= any(bot.has_word(text, [w]) for w in ("limited", "numbered", "exclusive", "raffle"))
+    score += bool(price and price > 150) + (not price) + (symbol != "£")
+    score += category in ("Toys", "Clickeez", "Slime Mart")
+    if profit:
+        score += -2 if profit[0] >= config()["min_profit"] else 2 if profit[1] < 0 else 0
+    return max(1, min(10, score))
+
+
+def card(heading, title, link, text, info=(), price=None, symbol="£", image="", category="",
+         released=False, was=None, resale="",
+         when="", basis="", estimate=False):
+    """Send one card."""
+    cfg = config()
+    info = {k.split(" ", 1)[-1]: str(v).strip() for k, v in info if v}
+    tag, _, source = heading.partition(": ")
+    source = info.get("Retailer") or source or category or "Flip Hub"
+    kind = category_of(text, category)
+    keep, post = 1 - cfg["seller_fee_percent"] / 100, cfg["outbound_postage"]
+    sterling = bool(price) and symbol == "£"
+    found = resale_range(price, was, resale) if sterling else None
+    profit = None
+    if found:
+        profit = (found[0] * keep - post - price, found[1] * keep - post - price)
+
+    retail = (f"~{pounds(price)}" if estimate else f"{symbol}{price:,.2f}") if price else "Not stated"
+    if was and price and was > price:
+        retail += f" (was £{was:,.2f})"
+    if found:
+        low, high, confidence = found
+        if basis:
+            confidence = "Low (rough guess)"
+        sell = pounds(low) if low == high else f"{pounds(low)} to {pounds(high)}"
+        gain = (pounds(profit[0]) if low == high else f"{pounds(profit[0])} to {pounds(profit[1])}") + " each"
+        verdict = ("🟡 Could be good, check prices first" if confidence.startswith("Low") and profit[0] >= cfg["min_profit"]
+                   else "🟢 Good margin if it sells" if profit[0] >= cfg["min_profit"]
+                   else "🟠 Small profit or risky" if profit[1] >= 0 else "🔴 Likely a loss")
     else:
-        fields.append(("💵 Rough profit", "No UK price yet, so it can't be worked out."))
-    for line in lines:
-        if line.startswith("**Risk:**"):
-            fields.append(("⚠️ Risk", line.split("** ", 1)[1]))
-        elif line.startswith("\n**"):
-            name, body = line.strip().split("**\n", 1)
-            fields.append(("📈 " + name[2:] if "resell" in name else name[2:], body))
-    sold = "https://www.ebay.co.uk/sch/i.html?" + urlencode(
-        {"_nkw": bot.search_terms(title), "LH_Sold": 1, "LH_Complete": 1})
-    links = f"[Check eBay sold prices]({sold})"
+        sell, confidence, verdict = "Unknown", "None (no sales data)", "⚪ Check sold prices first"
+        gain = "Unknown"
+        if sterling:
+            target = (price + post + cfg["min_profit"]) / keep
+            gain = f"Sell for {pounds(target)}+ to make £{cfg['min_profit']}"
+
+    made = re.search(r"(?:limited to|only|edition of)\s+(\d[\d,]*)", text or "", re.I)
+    stock = f"{made[1]} made" if made else info.get("Stock", "")
+
+    fields = [("⏰ When", when, False)] if when else []
+    fields += [("💷 Est. retail" if estimate or not released else "💷 Retail", retail, True), ("📈 Est. resell", sell, True), ("💰 Est. profit", gain, True),
+              ("⚠️ Risk", f"{risk_score(text, price, symbol, category, profit)}/10", True),
+              ("🎯 Price confidence", confidence, True)]
+    if stock:
+        fields.append(("🔢 Stock / limit", stock, True))
+
+    background = BACKGROUND.get(kind)
+    notes = [next((why for word, why in SIGNALS.items() if bot.has_word(text, [word])), ""),
+             background[1] if background else "", info.get("Note", "")]
+    if basis:
+        notes = [info.get("Note", ""), basis]
+    if sterling:
+        notes.append(f"Profit is after {cfg['seller_fee_percent']}% fees and £{post} postage.")
+    fields.append(("🏷️ Verdict", verdict, False))
+    fields.append(("📝 Notes", " ".join(n.rstrip(".") + "." for n in notes if n) or "Check demand before buying.", False))
+
+    q = {"q": bot.search_terms(title)}
+    links = [("eBay live", "https://www.ebay.co.uk/sch/i.html?" + urlencode({"_nkw": q["q"]})),
+             ("eBay sold", "https://www.ebay.co.uk/sch/i.html?" + urlencode({"_nkw": q["q"], "LH_Sold": 1, "LH_Complete": 1})),
+             ("Vinted", "https://www.vinted.co.uk/catalog?" + urlencode({"search_text": q["q"]})),
+             ("Google", "https://www.google.com/search?" + urlencode(q))]
     if link.startswith("http"):
-        links = f"[View product]({link}) • " + links
-    fields.append(("🔗 Links", links))
-    stamp = datetime.now(ZoneInfo("Europe/London")).strftime("%d/%m/%Y, %H:%M")
-    embed = {"title": f"🇬🇧 {title}"[:250], "color": 0x1DA1F2,
-             "fields": [{"name": k, "value": str(v)[:1020]} for k, v in fields],
-             "footer": {"text": f"Flip Hub | {stamp}"}}
+        links.insert(0, ("Buy / view", link))
+    fields.append(("🔗 Links", " | ".join(f"[{n}]({u})" for n, u in links), False))
+
+    colour = {"🟢": 0x2ECC71, "🟠": 0xE67E22, "🟡": 0xF1C40F, "🔴": 0xE74C3C}.get(verdict[0], 0x95A5A6)
+    embed = {"author": {"name": source[:250]}, "title": f"{TAGS.get(tag, tag)}: {title}"[:250], "color": colour,
+             "fields": [{"name": k, "value": str(v)[:1020], "inline": i} for k, v, i in fields],
+             "footer": {"text": "Flip Hub"}, "timestamp": datetime.now(ZoneInfo("Europe/London")).isoformat()}
     if link.startswith("http"):
         embed["url"] = link
-    if image:
-        embed["thumbnail"] = {"url": "https:" + image if image.startswith("//") else image}
+    if image:        # bottom of the card: a corner thumbnail would squash the three columns
+        embed["image"] = {"url": "https:" + image if image.startswith("//") else image}
     user = os.environ.get("DISCORD_USER_ID", "").strip()
-    payload = {"content": (f"<@{user}> " if user else "") + heading, "embeds": [embed],
+    payload = {"content": f"<@{user}>" if user else "", "embeds": [embed],
                "allowed_mentions": {"parse": [], "users": [user] if user else []}}
     bot.http(os.environ["DISCORD_WEBHOOK_URL"], {"Content-Type": "application/json"},
              json.dumps(payload).encode())
@@ -148,7 +219,7 @@ def run_deals(cfg, state):
     """HotUKDeals posts about collectables, whichever shop they're at."""
     seen = state.setdefault("deals", [])
     sent = 0
-    for url in cfg["feeds"]:
+    for url in cfg.get("deal_feeds", []):
         try:
             deals = bot.parse_feed(bot.http(url))
         except Exception as e:

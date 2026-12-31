@@ -90,15 +90,24 @@ def due(drop, pinged, today, days_ahead):
     return None if stage in pinged else stage
 
 
+def when_text(day, clock):
+    """Discord turns these codes into the date and "in 4 days" for whoever is reading."""
+    m = re.fullmatch(r"(\d{1,2})(?::(\d\d))?\s*([ap]m)", clock.strip(), re.I)
+    hour, minute = (int(m[1]) % 12 + 12 * (m[3].lower() == "pm"), int(m[2] or 0)) if m else (12, 0)
+    stamp = int(datetime(day.year, day.month, day.day, hour, minute, tzinfo=ZoneInfo("Europe/London")).timestamp())
+    return f"<t:{stamp}:F> (<t:{stamp}:R>)" if m else f"<t:{stamp}:D> (time not announced)"
+
+
 def ping(drop, stage):
     d = date.fromisoformat(drop["date"])
     when = {"today": "Dropping TODAY", "tomorrow": "Dropping TOMORROW", "heads-up": "Coming up"}[stage]
     amount, symbol = price_in(drop.get("price") or drop.get("text") or drop["name"])
     shops.card(f"{when}: {drop['category']}" if drop.get("category") else when,
                drop["name"], drop.get("link", ""), drop.get("text") or drop["name"],
-               [("📅 Date", f"{d:%a %d %B %Y} {drop.get('time', '')}"),
-                ("🏬 Retailer", drop.get("retailer")), ("📋 Note", drop.get("note"))],
-               price=amount, symbol=symbol, category=drop.get("category", ""))
+               [("🏬 Retailer", drop.get("retailer")), ("📋 Note", drop.get("note"))],
+               price=amount, symbol=symbol, category=drop.get("category", ""), resale=drop.get("resale", ""),
+               when=when_text(d, drop.get("time", "")), basis=drop.get("basis", ""),
+               estimate=drop.get("retail_estimate", False))
 
 
 def main(today=None):
@@ -128,7 +137,7 @@ def main(today=None):
 
     calendar = bot.HERE / "calendar.json"
     for d in json.loads(calendar.read_text()) if calendar.exists() else []:
-        mine[f"mine:cal:{d['date']}:{d['name']}"] = {**d, "days_ahead": cfg["calendar_days_ahead"]}
+        mine[f"mine:cal2:{d['date']}:{d['name']}"] = {**d, "days_ahead": cfg["calendar_days_ahead"]}
 
     sent = 0
     for key, drop in [*mine.items(), *drops.items()]:

@@ -24,7 +24,11 @@
   "note": "Pre-order",
   "category": "Topps",
   "retailer": "Topps UK",
-  "link": "https://uk.topps.com/pages/bowmans-best-baseball"
+  "link": "https://uk.topps.com/pages/bowmans-best-baseball",
+  "price": "\u00a3200",
+  "retail_estimate": true,
+  "resale": "\u00a3400-520",
+  "basis": "Rough guess from last year's hobby box: about US$200 retail, and a StockX last sale of \u00a3528. This year's UK price isn't confirmed."
  },
  {
   "name": "2026 Topps Museum Collection World Baseball Classic",
@@ -78,7 +82,11 @@
   "note": "",
   "category": "Topps",
   "retailer": "Topps UK",
-  "link": "https://uk.topps.com/pages/bowman-draft-baseball"
+  "link": "https://uk.topps.com/pages/bowman-draft-baseball",
+  "price": "\u00a3450",
+  "retail_estimate": true,
+  "resale": "\u00a3480-550",
+  "basis": "Rough guess for the 3-autograph jumbo box: US presale was $540 (the \u00a3 price is my estimate), and last year's box last sold for \u00a3548 on StockX."
  },
  {
   "name": "2026 Topps Stadium Club Baseball",
@@ -124,7 +132,7 @@
   "category": "Trainers",
   "retailer": "",
   "link": "https://www.drop-list.com/sneakers/jordan-2027/",
-  "price": "£195"
+  "price": "\u00a3195"
  },
  {
   "name": "Air Jordan 4 'Spotlight' (women's)",
@@ -134,7 +142,7 @@
   "category": "Trainers",
   "retailer": "",
   "link": "https://www.drop-list.com/sneakers/jordan-2027/",
-  "price": "£200"
+  "price": "\u00a3200"
  },
  {
   "name": "Air Jordan 12 'Obsidian'",
@@ -144,7 +152,7 @@
   "category": "Trainers",
   "retailer": "",
   "link": "https://www.drop-list.com/sneakers/jordan-2027/",
-  "price": "£195"
+  "price": "\u00a3195"
  },
  {
   "name": "Air Jordan 4 'Musik'",
@@ -154,7 +162,7 @@
   "category": "Trainers",
   "retailer": "",
   "link": "https://www.drop-list.com/sneakers/jordan-2027/",
-  "price": "£205"
+  "price": "\u00a3205"
  },
  {
   "name": "Undefeated x Air Jordan 5",
@@ -164,7 +172,7 @@
   "category": "Trainers",
   "retailer": "",
   "link": "https://www.drop-list.com/sneakers/jordan-2027/",
-  "price": "£210"
+  "price": "\u00a3210"
  },
  {
   "name": "Air Jordan 3 'Utility'",
@@ -174,7 +182,7 @@
   "category": "Trainers",
   "retailer": "",
   "link": "https://www.drop-list.com/sneakers/ix0198-001/",
-  "price": "£210"
+  "price": "\u00a3210"
  },
  {
   "name": "David Bowie 'Low' 50th Anniversary (half-speed vinyl and picture disc)",
