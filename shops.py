@@ -248,39 +248,6 @@ def run_deals(cfg, state):
     del seen[:-2000]
 
 
-def run_finds(state):
-    """Finds saved to finds.json by the Claude shop check."""
-    path = bot.HERE / "finds.json"
-    try:
-        finds = json.loads(path.read_text()) if path.exists() else []
-    except ValueError as e:
-        print(f"finds.json could not be read: {e}")
-        return
-    seen = state.setdefault("finds", [])
-    sent = 0
-    for f in finds:
-        try:
-            link, title, shop = str(f["link"]), str(f["title"]), str(f["shop"])
-            price = float(f["price"]) if f.get("price") else None
-        except (KeyError, TypeError, ValueError):
-            print(f"Ignored bad entry in finds.json: {f}")
-            continue
-        key = f"{link}|{title.lower()}"
-        if key in seen or not link.startswith("https://") or sent >= 5:
-            continue
-        note, evidence = str(f.get("note", "")), str(f.get("evidence", ""))
-        try:
-            card(f"Deal or pre-order spotted: {shop}", title, link, title, [("📝 Note", note)],
-                 price=price, released=True, resale=str(f.get("resale", "")), basis=evidence)
-        except Exception as e:
-            print(f"Ping failed: {e}")
-            continue
-        seen.append(key)
-        sent += 1
-    print(f"finds.json: {len(finds)} listed, {sent} sent")
-    del seen[:-1000]
-
-
 def similar(a, b):
     a, b = bot.tokens(a), bot.tokens(b)
     return bool(a and b) and len(a & b) / min(len(a), len(b)) >= 0.6
@@ -379,7 +346,6 @@ def run(today):
         run_shops(cfg, state)
         run_deals(cfg, state)
         run_alerts(cfg, state, today)
-        run_finds(state)
         summary(cfg, state, today, datetime.now(ZoneInfo("Europe/London")).hour)
     finally:
         path.write_text(json.dumps(state, indent=0))
