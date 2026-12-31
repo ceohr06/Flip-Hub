@@ -55,7 +55,16 @@ BACKGROUND = {  # category -> (why people resell it, main thing to watch)
 TRAINER_WORDS = ["trainer", "trainers", "sneaker", "sneakers", "nike", "adidas", "puma", "jordan", "new balance", "asics", "mizuno", "reebok"]
 
 
+NAMED = (("Pokemon", ["pokemon", "pokémon"]),
+         ("Trading cards", ["magic: the gathering", "magic the gathering", "mtg", "lorcana",
+                            "one piece card", "one piece tcg", "yu-gi-oh", "yugioh"]),
+         ("LEGO", ["lego"]), ("Warhammer", ["warhammer"]))
+
+
 def category_of(text, category):
+    for name, words in NAMED:          # what the title says beats the shop's label
+        if bot.has_word(text, words):
+            return name
     if category in BACKGROUND:
         return category
     if category in ("Clickeez", "Slime Mart", "Trending"):
@@ -73,7 +82,7 @@ def writeup(text, category, buy, risks):
     for word, sentence in MORE.items():
         if bot.has_word(text, [word]) and sentence not in why:
             why.append(sentence)
-    why = why[:3] or ["The story gives no clear sign that demand will beat supply, so treat this one with caution."]
+    why = why[:3] or ["Nothing in the title suggests demand will beat supply, so treat this one with caution."]
     if background:
         why.append(background[0])
     wrong = ([background[1]] if background else []) + risks[:2]

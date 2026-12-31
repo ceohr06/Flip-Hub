@@ -63,11 +63,7 @@
     "job lot"
   ],
   "drops": {
-    "feeds": [
-      "https://hypebeast.com/footwear/feed",
-      "https://www.brickfanatics.com/feed/",
-      "https://www.nintendolife.com/feeds/news"
-    ],
+    "feeds": [],
     "hype_words": [
       "limited",
       "exclusive",
@@ -94,17 +90,7 @@
     ],
     "days_ahead": 30,
     "max_alerts_per_run": 5,
-    "searches": {
-      "LEGO": "LEGO (limited OR exclusive OR \"gift with purchase\" OR retiring) (\"release date\" OR releases OR launches OR drops)",
-      "Pokemon": "Pokemon TCG (pre-order OR release OR restock) (\"release date\" OR releases OR launches OR drops)",
-      "Topps": "Topps (release OR drop OR \"limited edition\") cards (\"release date\" OR releases OR launches OR drops)",
-      "Warhammer": "Warhammer (pre-order OR \"limited edition\") (\"release date\" OR releases OR launches OR drops)",
-      "Video games": "(PS5 OR Switch OR Xbox) (\"limited edition\" OR \"special edition\" OR \"collector's edition\") pre-order (\"release date\" OR releases OR launches OR drops)",
-      "Toys": "(toy OR collectible) (viral OR \"sold out\" OR restock OR craze) (\"release date\" OR releases OR launches OR drops)",
-      "Clickeez": "Clickeez",
-      "Slime Mart": "Zuru \"Slime Mart\"",
-      "Trending": "(\"sold out\" OR resellers OR \"limited drop\") launch (\"release date\" OR releases OR launches OR drops)"
-    },
+    "searches": {},
     "always_match": [
       "Clickeez",
       "Slime Mart"
@@ -121,7 +107,37 @@
       "theft",
       "police",
       "court"
-    ]
+    ],
+    "must_mention": {
+      "LEGO": [
+        "lego"
+      ],
+      "Pokemon": [
+        "pokemon",
+        "pok\u00e9mon"
+      ],
+      "Topps": [
+        "topps",
+        "bowman"
+      ],
+      "Warhammer": [
+        "warhammer"
+      ],
+      "Video games": [
+        "ps5",
+        "playstation",
+        "xbox",
+        "nintendo",
+        "switch"
+      ],
+      "Clickeez": [
+        "clickeez"
+      ],
+      "Slime Mart": [
+        "slime mart",
+        "zuru"
+      ]
+    }
   },
   "shops": [
     {
@@ -179,8 +195,7 @@
         "collection",
         "one piece",
         "lorcana"
-      ],
-      "category": "Pokemon"
+      ]
     },
     {
       "name": "Mox in the Hole",
@@ -255,21 +270,7 @@
     "sold out",
     "drop"
   ],
-  "alerts": {
-    "Video games": "(\"collector's edition\" OR \"special edition\" OR bundle) pre-order UK (PS5 OR Switch OR Xbox)",
-    "Pokemon": "\"Pokemon Center\" OR \"Pokemon TCG\" (pre-order OR restock) UK",
-    "LEGO": "LEGO (exclusive OR \"limited edition\") (pre-order OR \"sold out\") UK",
-    "Retailers": "(Argos OR Smyths OR Currys OR \"John Lewis\" OR Very OR Miniso) (exclusive OR restock OR pre-order)",
-    "Disney and Microsoft": "(\"Disney Store\" OR \"Microsoft Store\" OR Xbox) \"limited edition\" (pre-order OR drop) UK",
-    "Topps and Fanatics": "(Topps OR \"Fanatics Collectibles\") (raffle OR drop OR exclusive) London",
-    "Smyths": "Smyths (exclusive OR restock OR pre-order OR \"in stock\")",
-    "LEGO Store": "LEGO (\"gift with purchase\" OR retiring OR \"Insiders\") UK",
-    "Pokemon Center": "\"Pokemon Center\" UK (exclusive OR restock OR \"sold out\")",
-    "Topps": "Topps UK (release OR exclusive OR \"sold out\" OR raffle)",
-    "Vinyl": "vinyl (\"limited edition\" OR signed OR numbered) pre-order UK",
-    "Trainers": "(Jordan OR Nike OR adidas OR \"New Balance\") (raffle OR collab OR \"release date\") UK",
-    "Trading cards": "(\"One Piece card game\" OR Lorcana OR \"Magic: The Gathering\") (pre-order OR restock OR \"sold out\")"
-  },
+  "alerts": {},
   "calendar_days_ahead": 7,
   "deal_skip_words": [
     "broadband",

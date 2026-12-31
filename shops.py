@@ -225,7 +225,11 @@ def upcoming(today, days):
         items += json.loads(path.read_text()) if path.exists() else []
     path = bot.HERE / "drops_state.json"
     if path.exists():
-        items += [r["drop"] for r in json.loads(path.read_text()).values()]
+        import drops
+        rules = config()["drops"]
+        news_on = rules["feeds"] or rules["searches"]
+        items += [r["drop"] for key, r in json.loads(path.read_text()).items()
+                  if key.startswith("mine:") or (news_on and drops.relevant(r["drop"], rules))]
     found = {}
     for d in items:
         try:

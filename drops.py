@@ -52,6 +52,12 @@ def parse_news(xml, today, cfg, match_all=False, need_date=True):
     return found
 
 
+def relevant(drop, cfg):
+    """A story found by a category search has to name that kind of product."""
+    category = drop.get("category")
+    return not category or bot.has_word(drop["name"], cfg["must_mention"].get(category, []))
+
+
 def search_news(today, cfg):
     """Releases with a date, from the category searches."""
     dated = {}
@@ -68,7 +74,7 @@ def search_news(today, cfg):
             # Drop the " - Publisher" ending that Google News adds.
             item["name"] = item["name"].rsplit(" - ", 1)[0]
             item["category"] = label
-            if bot.has_word(item["name"], cfg["news_skip_words"]):
+            if bot.has_word(item["name"], cfg["news_skip_words"]) or not relevant(item, cfg):
                 continue
             if item["date"] and 0 <= (date.fromisoformat(item["date"]) - today).days <= cfg["days_ahead"]:
                 dated[item["link"]] = item
@@ -138,9 +144,12 @@ def main(today=None):
         state[key] = {"pinged": record["pinged"] + [stage], "drop": drop}
         sent += key not in mine
 
+    if not (cfg["feeds"] or cfg["searches"]):     # news is off: forget old stories
+        state = {k: v for k, v in state.items() if k.startswith("mine:")}
+
     # Reminders still fire after a story has dropped out of its feed.
     for key, record in state.items():
-        if key in drops or key.startswith("mine:"):
+        if key in drops or key.startswith("mine:") or not relevant(record["drop"], cfg):
             continue
         stage = due(record["drop"], record["pinged"], today, 1)
         if stage:
