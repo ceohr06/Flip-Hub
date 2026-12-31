@@ -15,10 +15,12 @@
    "date": "2027-01-01",
    "link": "https://hypebeast.com/2026/12/beauty-and-youth-puma-with-suede-classic-release-info",
    "name": "BEAUTY&YOUTH x PUMA Turn Back the Clock With the \"SUEDE CLASSIC\"",
-   "published": "2026-12-28"
+   "published": "2026-12-28",
+   "text": "BEAUTY&YOUTH x PUMA Turn Back the Clock With the \"SUEDE CLASSIC\".     Name: BEAUTY&YOUTH x PUMA \u201cSUEDE CLASSIC\u201dMSRP: \u00a517,600 JPY (approx. $108 USD)Release Date: January 1, 2027Where to Buy: UNITED ARROWSBEAUTY&YOUTH and PUMA are kicking off 2027 with a bespoke take on the PUMA SUEDE CLASSIC. Blending archival construction with a refined material mix, the collaborative low-top brings an early-1990s American streetwear sensibility to the timeless sneaker.Drawing from the era when SUEDE CLASSIC production transitioned to Asia, this special edition reinterprets classic heritage details through BEA"
   },
   "pinged": [
-   "heads-up"
+   "heads-up",
+   "tomorrow"
   ]
  },
  "https://hypebeast.com/2026/12/mizuno-x-beams-morelia-ls-beams": {
@@ -96,36 +98,6 @@
    "heads-up"
   ]
  },
- "mine:cal:2026-12-30:2026 Topps Star Wars Masterwork": {
-  "drop": {
-   "category": "Topps",
-   "date": "2026-12-30",
-   "days_ahead": 7,
-   "link": "https://uk.topps.com/pages/topps-masterwork-star-wars",
-   "name": "2026 Topps Star Wars Masterwork",
-   "note": "EQL launch (usually a draw)",
-   "retailer": "Topps UK",
-   "time": "4pm"
-  },
-  "pinged": [
-   "today"
-  ]
- },
- "mine:cal:2026-12-30:Topps Aston Martin 2026 Season Review": {
-  "drop": {
-   "category": "Topps",
-   "date": "2026-12-30",
-   "days_ahead": 7,
-   "link": "https://uk.topps.com/pages/topps-aston-martin-2026-season-review",
-   "name": "Topps Aston Martin 2026 Season Review",
-   "note": "",
-   "retailer": "Topps UK",
-   "time": "2pm"
-  },
-  "pinged": [
-   "today"
-  ]
- },
  "mine:cal:2027-01-04:2026 Bowman's Best Baseball": {
   "drop": {
    "category": "Topps",
@@ -181,6 +153,36 @@
    "note": "",
    "retailer": "Topps UK",
    "time": "4pm"
+  },
+  "pinged": [
+   "heads-up"
+  ]
+ },
+ "mine:cal:2027-01-07:2027 Topps Collector Kit": {
+  "drop": {
+   "category": "Topps",
+   "date": "2027-01-07",
+   "days_ahead": 7,
+   "link": "https://uk.topps.com/pages/topps-collector-kit",
+   "name": "2027 Topps Collector Kit",
+   "note": "",
+   "retailer": "Topps UK",
+   "time": "4pm"
+  },
+  "pinged": [
+   "heads-up"
+  ]
+ },
+ "mine:cal:2027-01-07:Topps Official Team Sets": {
+  "drop": {
+   "category": "Topps",
+   "date": "2027-01-07",
+   "days_ahead": 7,
+   "link": "https://uk.topps.com/pages/football-club-team-sets",
+   "name": "Topps Official Team Sets",
+   "note": "",
+   "retailer": "Topps UK",
+   "time": "1pm"
   },
   "pinged": [
    "heads-up"
