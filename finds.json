@@ -1,1 +1,12 @@
-[]
+[
+ {
+  "shop": "Test",
+  "title": "Test ping, nothing to buy",
+  "price": null,
+  "link": "https://github.com/ceohr06/Flip-Hub",
+  "note": "This checks that saved finds reach your Discord",
+  "resale": "",
+  "evidence": "",
+  "added": "2026-12-31"
+ }
+]
