@@ -210,6 +210,13 @@
         "one piece",
         "lorcana"
       ]
+    },
+    {
+      "name": "Blood Records",
+      "url": "https://blood-records.co.uk/collections/pre-orders.oembed",
+      "category": "Vinyl",
+      "any_price": true,
+      "pages": 1
     }
   ],
   "shop_skip_words": [

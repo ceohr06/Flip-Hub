@@ -195,7 +195,7 @@ def run_shops(cfg, state):
             cheaper = bool(p["stock"] and old_price and p["price"] <= old_price * 0.85
                            and rough_profit(p["price"], old_price)[0] >= cfg["min_profit"])
             wanted = not source.get("keywords") or bot.has_word(p["title"], source["keywords"])
-            news = wanted and p["stock"] and (cheaper or worth_it(p["price"])) and (before is not True or cheaper) and not bot.has_word(p["title"], cfg["shop_skip_words"])
+            news = wanted and p["stock"] and (cheaper or source.get("any_price") or worth_it(p["price"])) and (before is not True or cheaper) and not bot.has_word(p["title"], cfg["shop_skip_words"])
             limit = 3 if first_time else cfg["max_per_shop"]
             if news and here < limit and sent < cfg["max_shop_pings"]:
                 heading = "Price drop" if cheaper else "Restock" if before is False else "New listing"
@@ -246,6 +246,39 @@ def run_deals(cfg, state):
                 sent += 1
             seen.append(d["id"])
     del seen[:-2000]
+
+
+def run_finds(state):
+    """Finds saved to finds.json by the Claude shop check."""
+    path = bot.HERE / "finds.json"
+    try:
+        finds = json.loads(path.read_text()) if path.exists() else []
+    except ValueError as e:
+        print(f"finds.json could not be read: {e}")
+        return
+    seen = state.setdefault("finds", [])
+    sent = 0
+    for f in finds:
+        try:
+            link, title, shop = str(f["link"]), str(f["title"]), str(f["shop"])
+            price = float(f["price"]) if f.get("price") else None
+        except (KeyError, TypeError, ValueError):
+            print(f"Ignored bad entry in finds.json: {f}")
+            continue
+        key = f"{link}|{title.lower()}"
+        if key in seen or not link.startswith("https://") or sent >= 5:
+            continue
+        note, evidence = str(f.get("note", "")), str(f.get("evidence", ""))
+        try:
+            card(f"Deal or pre-order spotted: {shop}", title, link, title, [("📝 Note", note)],
+                 price=price, released=True, resale=str(f.get("resale", "")), basis=evidence)
+        except Exception as e:
+            print(f"Ping failed: {e}")
+            continue
+        seen.append(key)
+        sent += 1
+    print(f"finds.json: {len(finds)} listed, {sent} sent")
+    del seen[:-1000]
 
 
 def similar(a, b):
@@ -346,6 +379,7 @@ def run(today):
         run_shops(cfg, state)
         run_deals(cfg, state)
         run_alerts(cfg, state, today)
+        run_finds(state)
         summary(cfg, state, today, datetime.now(ZoneInfo("Europe/London")).hour)
     finally:
         path.write_text(json.dumps(state, indent=0))
